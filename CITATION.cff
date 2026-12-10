@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Matrix Bougerol identity and Hua–Pickrell measures: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "A matrix Bougerol identity and the Hua–Pickrell measures"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  year: 2017
+  url: "https://arxiv.org/abs/1707.09915v2"

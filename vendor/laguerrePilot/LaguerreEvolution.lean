@@ -1,0 +1,336 @@
+module
+
+public import LaguerreEvolution.Imports
+public import LaguerreEvolution.Frozen.JacobiFlow
+public import LaguerreEvolution.Frozen.LaguerreFlow
+public import LaguerreEvolution.Internal.ForwardPolynomialFlow
+public import LaguerreEvolution.Internal.CompactPolynomialMoments
+public import LaguerreEvolution.Internal.BoundaryGeneratorDiagnostic
+public import LaguerreEvolution.Internal.SimpleItoProcess
+public import LaguerreEvolution.Internal.ItoRepresentationCompatibility
+public import LaguerreEvolution.Internal.ItoL2Process
+public import LaguerreEvolution.Internal.ContinuousIntegralProperties
+public import LaguerreEvolution.Internal.DeterministicItoLocalization
+public import LaguerreEvolution.Internal.FiniteDriverItoSum
+public import LaguerreEvolution.Internal.CountableStoppedIto
+public import LaguerreEvolution.Internal.BrownianSquareCompensation
+public import LaguerreEvolution.Internal.GaussianFourthMoment
+public import LaguerreEvolution.Internal.BrownianQuadraticVariation
+public import LaguerreEvolution.Internal.WeightedBrownianQuadraticVariation
+public import LaguerreEvolution.Internal.UniformItoSumLimit
+public import LaguerreEvolution.Internal.UniformTimeWeightSum
+public import LaguerreEvolution.Internal.SecondOrderTaylorMesh
+public import LaguerreEvolution.Internal.TaylorMeshPathLimit
+public import LaguerreEvolution.Internal.BrownianTaylorRemainderLimit
+public import LaguerreEvolution.Internal.BoundedBrownianItoFormula
+public import LaguerreEvolution.Internal.ContinuousBoundedBrownianItoFormula
+public import LaguerreEvolution.Internal.BrownianCrossVariation
+public import LaguerreEvolution.Internal.L2MartingaleMesh
+public import LaguerreEvolution.Internal.BoundedItoMeshApproximation
+public import LaguerreEvolution.Internal.FiniteQuadraticComparison
+public import LaguerreEvolution.Internal.ItoQuadraticEnergy
+public import LaguerreEvolution.Internal.BoundedItoQuadraticVariation
+public import LaguerreEvolution.Internal.L2BoundedMultiplier
+public import LaguerreEvolution.Internal.PredictableBoundedMultiplier
+public import LaguerreEvolution.Internal.BoundedItoPullout
+public import LaguerreEvolution.Internal.WeightedItoSumLimit
+public import LaguerreEvolution.Internal.DriftPrimitiveMesh
+public import LaguerreEvolution.Internal.QuadraticDriftPerturbation
+public import LaguerreEvolution.Internal.BoundedItoWeightedQuadratic
+public import LaguerreEvolution.Internal.BoundedScalarItoFormula
+public import LaguerreEvolution.Internal.ContinuousScalarItoFormula
+public import LaguerreEvolution.Internal.BoundedItoPrefixLocality
+public import LaguerreEvolution.Internal.ContinuousLocalItoIntegral
+public import LaguerreEvolution.Internal.C2BoundedCutoff
+public import LaguerreEvolution.Internal.ContinuousLocalItoObject
+public import LaguerreEvolution.Internal.ScalarItoFormula
+public import LaguerreEvolution.Internal.FiniteBilinearComparison
+public import LaguerreEvolution.Internal.BoundedItoMeshEstimates
+public import LaguerreEvolution.Internal.BoundedItoCrossVariation
+public import LaguerreEvolution.Internal.MultivariateTaylor
+public import LaguerreEvolution.Internal.FiniteVectorTaylor
+public import LaguerreEvolution.Internal.VectorTaylorMeshPath
+public import LaguerreEvolution.Internal.VectorItoTaylorRemainder
+public import LaguerreEvolution.Internal.BilinearDriftPerturbation
+public import LaguerreEvolution.Internal.ItoProcessWeightedSum
+public import LaguerreEvolution.Internal.VectorItoDerivatives
+public import LaguerreEvolution.Internal.BoundedVectorItoFormula
+public import LaguerreEvolution.Internal.ContinuousVectorItoFormula
+public import LaguerreEvolution.Internal.PolynomialFrechetCalculus
+public import LaguerreEvolution.Internal.CompactVectorBounds
+public import LaguerreEvolution.Internal.JacobiItoCoefficients
+public import LaguerreEvolution.Internal.JacobiPolynomialTimeDrift
+public import LaguerreEvolution.Internal.JacobiPolynomialIto
+public import LaguerreEvolution.Internal.BoundedProcessExpectation
+public import LaguerreEvolution.Internal.CompactProcessPolynomialMean
+public import LaguerreEvolution.Internal.JacobiMomentEquations
+public import LaguerreEvolution.Internal.JacobiMomentFlow
+public import LaguerreEvolution.Internal.JacobiDegreeFlowLink
+public import LaguerreEvolution.Internal.DixonAndersonInitialMoments
+public import LaguerreEvolution.Internal.JacobiLinkedMoments
+public import LaguerreEvolution.Internal.OrderedPolynomialSeparation
+public import LaguerreEvolution.Internal.OrderedMomentDeterminacy
+public import LaguerreEvolution.Internal.JacobiMarginalUniqueness
+public import LaguerreEvolution.Internal.DixonAndersonKernel
+public import LaguerreEvolution.Internal.DixonAndersonMixture
+public import LaguerreEvolution.Internal.JacobiLinkedLaws
+public import LaguerreEvolution.Internal.StrictCubeApproximation
+public import LaguerreEvolution.Internal.OrderedProbabilityMomentEmbedding
+public import LaguerreEvolution.Internal.DixonAndersonBoundaryExtension
+public import LaguerreEvolution.Internal.DixonAndersonBoundaryLimits
+public import LaguerreEvolution.Internal.DixonAndersonBoundaryKernel
+public import LaguerreEvolution.Internal.DixonAndersonBoundarySupport
+public import LaguerreEvolution.Internal.DixonAndersonBoundaryMixture
+public import LaguerreEvolution.Internal.DixonAndersonBoundaryInitialMoments
+public import LaguerreEvolution.Internal.JacobiBoundaryLinkedLaws
+public import LaguerreEvolution.Internal.JacobiDiffusionRegularity
+public import LaguerreEvolution.Internal.JacobiDriftComparison
+public import LaguerreEvolution.Internal.JacobiDriftDissipativity
+public import LaguerreEvolution.Internal.SoftAbsoluteCalculus
+public import LaguerreEvolution.Internal.SoftAbsoluteCurvature
+public import LaguerreEvolution.Internal.DyadicAbsoluteCalculus
+public import LaguerreEvolution.Internal.DyadicAbsoluteBounds
+public import LaguerreEvolution.Internal.DyadicAbsoluteSign
+public import LaguerreEvolution.Internal.JacobiAbsoluteCorrection
+public import LaguerreEvolution.Internal.SynchronousItoDifference
+public import LaguerreEvolution.Internal.JacobiSmoothDifferenceIto
+public import LaguerreEvolution.Internal.AbsoluteSignCalculus
+public import LaguerreEvolution.Internal.AbsoluteDriftLimit
+public import LaguerreEvolution.Internal.DominatedItoTerminalLimit
+public import LaguerreEvolution.Internal.JacobiSignNoise
+public import LaguerreEvolution.Internal.JacobiAbsoluteDifferenceIto
+public import LaguerreEvolution.Internal.JacobiSignedDriftIntegral
+public import LaguerreEvolution.Internal.JacobiSynchronousUniqueness
+public import LaguerreEvolution.Internal.AdaptedTimePrimitive
+public import LaguerreEvolution.Internal.BoundedItoMomentBounds
+public import LaguerreEvolution.Internal.BoundedPicardStep
+public import LaguerreEvolution.Internal.BoundedPicardSequence
+public import LaguerreEvolution.Internal.MeanSquareIntegralBounds
+public import LaguerreEvolution.Internal.ItoCutoffEnergy
+public import LaguerreEvolution.Internal.PicardCoefficientEnergy
+public import LaguerreEvolution.Internal.PicardDifferenceBound
+public import LaguerreEvolution.Internal.MeanSquareGeometricLimit
+public import LaguerreEvolution.Internal.PicardContractionHorizon
+public import LaguerreEvolution.Internal.PicardMeanSquareConvergence
+public import LaguerreEvolution.Internal.HorizonMartingaleMaximal
+public import LaguerreEvolution.Internal.GeometricProbabilityControl
+public import LaguerreEvolution.Internal.PicardDriftVariation
+public import LaguerreEvolution.Internal.GeometricMartingaleControl
+public import LaguerreEvolution.Internal.PicardUniformIncrements
+public import LaguerreEvolution.Internal.PicardContinuousLimit
+public import LaguerreEvolution.Internal.PicardContinuousConstruction
+public import LaguerreEvolution.Internal.PicardLimitDrift
+public import LaguerreEvolution.Internal.PicardLimitEquation
+public import LaguerreEvolution.Internal.BoundedLipschitzLocalSDE
+public import LaguerreEvolution.Internal.LocalSDEMomentBound
+public import LaguerreEvolution.Internal.BoundedLipschitzLocalUniqueness
+public import LaguerreEvolution.Internal.BoundedLipschitzLocalWellposedness
+public import LaguerreEvolution.Internal.BoundedCoupledPicardStep
+public import LaguerreEvolution.Internal.BoundedVectorPicardStep
+public import LaguerreEvolution.Internal.BoundedVectorPicardSequence
+public import LaguerreEvolution.Internal.CoupledMeanSquareBounds
+public import LaguerreEvolution.Internal.CoupledCoefficientEnergy
+public import LaguerreEvolution.Internal.CoupledDriftVariation
+public import LaguerreEvolution.Internal.CoupledPicardDifferenceBound
+public import LaguerreEvolution.Internal.VectorPicardContraction
+public import LaguerreEvolution.Internal.VectorPicardMeanSquare
+public import LaguerreEvolution.Internal.VectorPicardUniformIncrements
+public import LaguerreEvolution.Internal.VectorPicardContinuousLimit
+public import LaguerreEvolution.Internal.VectorPicardContinuousConstruction
+public import LaguerreEvolution.Internal.CoupledPicardLimitDrift
+public import LaguerreEvolution.Internal.CoupledPicardLimitEquation
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorLocalSDE
+public import LaguerreEvolution.Internal.CoupledLocalSDEMomentBound
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorLocalUniqueness
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorLocalWellposedness
+public import LaguerreEvolution.Internal.CoupledProfileEnergy
+public import LaguerreEvolution.Internal.CoupledProfileDifferenceBound
+public import LaguerreEvolution.Internal.PicardExponentialProfile
+public import LaguerreEvolution.Internal.VectorPicardFiniteHorizon
+public import LaguerreEvolution.Internal.VectorPicardGlobalLimit
+public import LaguerreEvolution.Internal.VectorPicardGlobalConstruction
+public import LaguerreEvolution.Internal.CoupledPicardGlobalEquation
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorGlobalSDE
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorGlobalUniqueness
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorGlobalWellposedness
+public import LaguerreEvolution.Internal.BoundedStoppedMartingaleLimits
+public import LaguerreEvolution.Internal.CountableStoppingApproximation
+public import LaguerreEvolution.Internal.ClosedPrefixDetection
+public import LaguerreEvolution.Internal.BoundedClosedExitTime
+public import LaguerreEvolution.Internal.ClosedExitStoppingApproximation
+public import LaguerreEvolution.Internal.OneSidedCubeBarrier
+public import LaguerreEvolution.Internal.ScalarHalfLineInvariance
+public import LaguerreEvolution.Internal.ScalarSDEReflection
+public import LaguerreEvolution.Internal.BoundedLipschitzVectorCubeSDE
+public import LaguerreEvolution.Internal.JacobiClippedVariance
+public import LaguerreEvolution.Internal.JacobiNoiseRegularization
+public import LaguerreEvolution.Internal.JacobiGapRegularization
+public import LaguerreEvolution.Internal.JacobiDriftRegularization
+public import LaguerreEvolution.Internal.RegularizedJacobiCubeSDE
+public import LaguerreEvolution.Internal.RegularizedJacobiCorrection
+public import LaguerreEvolution.Internal.RegularizedJacobiSmoothDifferenceIto
+public import LaguerreEvolution.Internal.IntegralGronwallBound
+public import LaguerreEvolution.Internal.VectorL1Expectation
+public import LaguerreEvolution.Internal.RegularizedJacobiL1Bound
+public import LaguerreEvolution.Internal.JacobiL1ErrorSmallness
+public import LaguerreEvolution.Internal.RegularizedJacobiUniformL1
+public import LaguerreEvolution.Internal.RegularizedJacobiNoiseEnergy
+public import LaguerreEvolution.Internal.RegularizedJacobiUniformNoiseEnergy
+public import LaguerreEvolution.Internal.PositiveThresholdSequence
+public import LaguerreEvolution.Internal.FastRegularizedJacobiFamily
+public import LaguerreEvolution.Internal.JacobiPathControlBounds
+public import LaguerreEvolution.Internal.JacobiGeometricIncrements
+public import LaguerreEvolution.Internal.RegularizedJacobiContinuousLimit
+public import LaguerreEvolution.Internal.JacobiSquareRootLimitPassage
+public import LaguerreEvolution.Internal.JacobiSquareRootCutoffSDE
+public import LaguerreEvolution.Internal.JacobiSquareRootCutoffUniqueness
+public import LaguerreEvolution.Internal.JacobiSquareRootCutoffWellposedness
+public import LaguerreEvolution.Internal.ClosedExitClockControl
+public import LaguerreEvolution.Internal.ClosedExitStoppedProcessControl
+public import LaguerreEvolution.Internal.JacobiGapSensor
+public import LaguerreEvolution.Internal.JacobiGapExitDriftControl
+public import LaguerreEvolution.Internal.JacobiStoppedL1Bound
+public import LaguerreEvolution.Internal.JacobiGapExitCompatibility
+public import LaguerreEvolution.Internal.CompatibleJacobiCutoffSDE
+public import LaguerreEvolution.Internal.JacobiLogGapSquare
+public import LaguerreEvolution.Internal.JacobiSmoothLogGap
+public import LaguerreEvolution.Internal.JacobiSmoothLogVandermonde
+public import LaguerreEvolution.Internal.JacobiLogVandermondeBounds
+public import LaguerreEvolution.Internal.JacobiLogVandermondeDifferentials
+public import LaguerreEvolution.Internal.FiniteSingleDirectionSums
+public import LaguerreEvolution.Internal.JacobiLogVandermondeSourceJets
+public import LaguerreEvolution.Internal.JacobiVarianceCancellations
+public import LaguerreEvolution.Internal.JacobiC2ItoDrift
+public import LaguerreEvolution.Internal.JacobiLogVandermondeGenerator
+public import LaguerreEvolution.Internal.JacobiClosedGapExit
+public import LaguerreEvolution.Internal.JacobiCutoffLogRateControl
+public import LaguerreEvolution.Internal.JacobiCutoffC2Ito
+public import LaguerreEvolution.Internal.JacobiStoppedLogBarrier
+public import LaguerreEvolution.Internal.JacobiCutoffGoodPrefix
+
+/-! # Polynomial-flow intertwinings and stochastic calculus
+
+Finite simple Itô integration is defined relative to a filtered Brownian
+motion. Representation descent gives the terminal L² extension on the
+predictable-simple closure, finite-time truncations and an adapted martingale
+representative. Bounded continuous adapted integrands have finite-horizon step
+approximations. Their continuous martingale versions are unique up to
+indistinguishability. Compatible finite-horizon families extend to global
+integrals for deterministic horizonwise bounded integrands.
+
+Finite-driver sums, countable-range optional sampling and continuous
+closed-exit evaluation are included. Upward rational grids and countable
+prefix detectors give stopping approximations, including tangential contacts.
+Bounded stopped values preserve the initial mean; closed-exit evaluations
+satisfy integrability and L¹ convergence. Raw closed exits are not asserted
+to be stopping times in the original filtration.
+
+For bounded Lipschitz scalar and coupled finite-dimensional coefficients,
+Picard construction provides original-driver continuous adapted solutions,
+actual coordinate integral equations and same-driver pathwise uniqueness.
+The finite coordinate sums occur in the mean-square estimates. Positive-horizon
+geometric error bounds and a fixed all-horizon exponential error profile give
+whole-vector convergence on one event and fixed-time L² rates. The global
+constructor uses one iteration family on all finite horizons, without a
+small-time restriction, and retains the all-time coordinate equations,
+centered L² bounds and universal same-driver uniqueness contract.
+
+Smooth barrier Itô estimates give nonnegativity for nonnegative initial states
+with inward exterior drift and zero exterior noise. Same-driver reflection
+gives the upper bound. Cube-valued initial data and globally bounded
+row-Lipschitz coefficients with these boundary properties give global cube
+solutions; the initial L² bound follows from confinement.
+
+The Jacobi interfaces include conditional Itô, moment and linked-law results
+for given SDEs. The compact link has a characterised weak-chamber Markov/Feller
+kernel, and the linked-law identities allow weak initial upper and observed
+states. Literal Jacobi coefficients satisfy squared half-Hölder and L¹
+dissipativity estimates. Smooth absolute-value approximations and synchronous
+difference Itô identities give a vanishing curvature correction, L¹ contraction
+and indistinguishability for ordered-cube solutions with the stated original
+time-almost-everywhere separation.
+
+Endpoint-preserving noise regularisations and reciprocal-gap drift cutoffs
+have global coefficient estimates, source agreement away from the cutoff,
+and exact zero-scale noise agreement. Regularised cube SDEs have actual
+integrals and pathwise uniqueness. Dyadic difference-Itô estimates,
+expectation/time interchange and finite-dimensional Volterra/Gronwall bounds
+give positive finite-horizon L¹ Cauchy thresholds uniform in the two noise
+scales and in same-initial solution pairs. The unweighted noise-difference
+martingales have all-horizon residual classes and energy bounds. A decreasing
+geometric noise selection and summable path increments give a continuous
+adapted cube-valued limit, with its full approximation family. Passing the
+bounded drift and noise integrals to the limit yields the square-root SDE at
+each fixed positive drift cutoff. Cube confinement and moment bounds are
+produced internally; same-driver competitors need no supplied cube or L²
+assumption.
+
+Closed-exit prefix consistency, stopped-state measurability and finite-measure
+distance/time interchange give actual different-cutoff drift agreement before
+the common gap exit. The stopped L¹ comparison constructs compatible cutoff
+solutions from original data, retaining both wellposedness contracts and one
+common event of equality through the gap exits for every real horizon.
+These statements include empty and singleton systems and contact endpoints.
+
+Globally C² even pair-log cutoffs have logarithmic value and first and second
+jets at both signs and threshold contact. The finite-vector test is
+permutation invariant, agrees with the source log-Vandermonde, and satisfies
+cube, pair and initial-gap bounds. Its Fréchet differentials agree with the
+coordinate source derivatives on real separated vectors. Pair/triple
+cancellations and the C² Itô bridge give the source-generator lower bound,
+including β=1 and zero physical parameters, in
+`jacobiSmoothLogVandermonde_source_generator_lower`. Closed-exit contact,
+including the terminal cap, and stopped test martingales give the small-gap
+hitting-probability estimate `jacobi_cutoff_stopped_log_barrier`, with the
+derivative bounds, mean preservation and integrability prerequisites supplied
+internally. `jacobi_cutoff_eq_on_good_prefix_of_common_exit` extends prefix
+compatibility through a horizon when one path keeps its gaps above the exit
+threshold.
+
+The singular Jacobi solution, strict-start noncollision and gluing, weak
+entrance, source diffusion-law/Markov-family construction and full semigroup
+construction are outside the scope of these interfaces.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-/

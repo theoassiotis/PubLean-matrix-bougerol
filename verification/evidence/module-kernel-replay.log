@@ -1,0 +1,8 @@
+KERNEL_REPLAY_MODULE MatrixBougerol.WeightedComplexQuadraticVariation constants=22
+KERNEL_REPLAY_MODULE MatrixBougerol.WholePathMeasurability constants=4
+KERNEL_REPLAY_MODULE MatrixBougerol.ZeroDriftPicardConvergence constants=1
+KERNEL_REPLAY_MODULE MatrixBougerol.ZeroDriftPicardLimit constants=4
+KERNEL_REPLAY_MODULE MatrixBougerol.ZeroDriftSDE constants=1
+KERNEL_REPLAY_MODULE MatrixBougerol.ZeroDriftSDEUniqueness constants=3
+KERNEL_REPLAY_MODULE MatrixBougerol constants=0
+KERNEL_REPLAY_PASS modules=297 constants=2729
