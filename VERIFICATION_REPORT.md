@@ -38,30 +38,63 @@ verdict. Subsequent correctly configured sandboxed runs produced the acceptance
 above. The retained Dockerfile gives the pinned base image; operating-system
 package versions fetched by it are not independently locked.
 
-## Checks performed for this package
+## Clean Cloud build — 10 December 2026
 
-The preparation checks compare all 843 copied Lean files, including both
-companion libraries and the three comparator modules, against fixed source
-objects. Lexical comparison preserves strings, quoted identifiers and nested
-comments and finds identical executable token streams. Mathematical comments
-and scope qualifications are retained while process commentary is removed.
-The additional `verification/Check.lean` contains literal applications of the
-two main solution types and four axiom probes; it is a new checking file.
+Tested source commit: `a65acaf18f386a3efc8f02426d15578d314e39a7`.
+The source came from a fresh isolated Git checkout with no project or bundled
+companion build artifacts. Public dependencies were fetched at the exact
+locked revisions. Both companion packages were read from their bundled source;
+no private companion checkout or compiled development output was needed.
+The effective package search paths were confined to this checkout and the
+selected Lean toolchain.
 
-The lightweight checks validate source inventory and hashes, local import
-completeness, public dependency pins, bundled companion configuration,
-statement contracts, paired challenge/solution types, the two designated
-challenge placeholders, documentation links and excluded private content.
-Python syntax checks and shell syntax checks also pass. Detailed preparation
-records and source mappings are outside the distributable archive.
+The environment was Debian GNU/Linux 13 (trixie), Linux x86_64, using
+`leanprover/lean4:v4.35.0`, compiler
+`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, and the unchanged public dependency
+pins. Compilation used three CPUs within a four-core quota and a 16 GiB memory
+limit. [Structured evidence](verification/evidence/clean-build-2026-12-10.json)
+and [build/check output](verification/evidence/clean-build-2026-12-10.log)
+record the inputs, outcomes and exit statuses.
 
-**No fresh clean build, comparator run or standalone kernel replay of the
-packaged snapshot has been performed.** The companion dependencies are now
-bundled paths and the comparator source directory has been relocated. Neither
-configuration change alters executable mathematical content, but historical
-acceptance does not by itself certify this new build arrangement. The shipped
-reproduction scripts and `verification/Check.lean` have received source and
-syntax checks only. No hosted verification run is claimed.
+| Command or phase | Result | Scope |
+|---|---|---|
+| Public cache fetch using `verification/cache-roots.txt` | Exit 0 | 217 public module roots covering the production and solution imports |
+| `lake build` | Exit 0; 4,485 jobs | Full production root; all 297 project modules compiled freshly |
+| `lake build Solution` | Exit 0; 4,430 jobs | Solution and statement-import adapters |
+| Public dependency revision/source checks | Exit 0 | Exact materialised public pins and tracked source state |
+| `lake env lean verification/Check.lean` | Exit 0 | Literal applications of both complete main types and four recursive axiom reports |
+| Source, statement, inventory, link and axiom-policy checks | Exit 0 | All 844 Lean source contracts; only the two designated challenge placeholders; required axiom reports use the three permitted foundational axioms |
+| `bash scripts/verify.sh` overall | Exit 0 | All phases above |
+
+Before the successful cache fetch, the unrestricted `lake exe cache get`
+was interrupted with exit 130 to avoid downloading all of Mathlib within the
+available disk budget. A root-module cache probe exited 0 but found its artifact
+unavailable and did not supply the required dependency closure. The successful
+fetch passed the public module list directly as arguments. The README now
+provides that equivalent bounded-cache command. These setup attempts are not
+reported as successful proof checks.
+
+All required bundled companion modules compiled from source. The ordinary
+root build does not claim compilation of unused companion-library entry points
+or of the intentional challenge target. The statement file was compiled and
+the four axiom reports accepted; no new comparator, Lean4Lean or standalone
+export/kernel replay was run. The earlier comparator and replay results above
+remain historical evidence, with their original qualifications and bytes.
+No hosted verification run is claimed.
+
+## Source preservation and reproduction
+
+The mathematical source identifier is unchanged. All 844 Lean files have the
+same bytes as the tested source commit. Toolchain, dependency locks, Lake
+settings and comparator files are unchanged. The complete copied-source token
+contracts continue to match the historical source binding. Subsequent updates
+add the cache-root list and factual build evidence and revise the build
+instructions, report and file inventory; they do not change Lean source.
+The README retains its link to this report.
+
+The successful build establishes compilation and acceptance of the literal
+main-type applications in this configuration. It is not a new mathematical
+comparison with the paper or an independent kernel-checking result.
 
 ## Mathematical coverage
 

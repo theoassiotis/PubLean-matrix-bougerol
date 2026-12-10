@@ -26,11 +26,13 @@ acceptance of this packaged configuration.
 Install the pinned Lean toolchain using Elan, then run:
 
 ```sh
-lake exe cache get
+lake exe cache get $(cat verification/cache-roots.txt)
 bash scripts/verify.sh
 ```
 
-The script builds the ordinary `MatrixBougerol` target and `Solution`, checks
+The cache command selects the pinned public imports from
+`verification/cache-roots.txt`; it does not obtain compiled companion or
+project artifacts. The script builds the ordinary `MatrixBougerol` target and `Solution`, checks
 materialised public dependency revisions, compiles the full literal main-type
 applications in [Check.lean](verification/Check.lean), and checks recursive
 axiom output for both production and both comparator solution exports. Logs

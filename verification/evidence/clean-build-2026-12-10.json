@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source_commit": "a65acaf18f386a3efc8f02426d15578d314e39a7",
+  "date": "2026-12-10",
+  "mathematical_source_sha256": "04ad5617541048a92d02c2789213af7e015e338a390d62b7d06b560f7781c921",
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux x86_64",
+    "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lake": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "selected_cpu_affinity": "0-2",
+    "memory_limit_bytes": 17179869184
+  },
+  "fresh_checkout": {
+    "owned_olean_count_before_build": 0,
+    "companion_olean_count_before_build": 0,
+    "public_pinned_dependency_caches": true,
+    "private_companion_artifacts_used": false,
+    "package_search_paths_confined_to_checkout_and_toolchain": true
+  },
+  "commands": [
+    {
+      "command": "lake exe cache get",
+      "exit_status": 130,
+      "outcome": "Interrupted to avoid downloading the entire Mathlib cache within the available disk budget."
+    },
+    {
+      "command": "lake exe cache get MatrixBougerol",
+      "exit_status": 0,
+      "outcome": "Root-module cache probe returned an unavailable artifact; this did not establish dependency-cache completeness."
+    },
+    {
+      "command": "lake exe cache get $(cat verification/cache-roots.txt)",
+      "exit_status": 0,
+      "public_module_roots": 217,
+      "outcome": "Completed using the listed public module names as arguments."
+    },
+    {
+      "command": "bash scripts/verify.sh",
+      "exit_status": 0,
+      "phases": {
+        "build": 0,
+        "solution": 0,
+        "dependencies": 0,
+        "statements-and-axioms": 0,
+        "axiom-policy": 0,
+        "overall": 0
+      }
+    }
+  ],
+  "production_build_jobs": 4485,
+  "solution_build_jobs": 4430,
+  "production_module_artifacts": 297,
+  "production_modules_logged_as_freshly_built": 297,
+  "compiled_companion_module_artifacts": {
+    "laguerrePilot": 114,
+    "cauchyMoments": 41
+  },
+  "start_utc": "2026-12-10T12:42:59Z",
+  "end_utc": "2026-12-10T12:51:50Z",
+  "log": "verification/evidence/clean-build-2026-12-10.log",
+  "log_sha256": "1e8e5f55bc939e4e8f9e293a8966017a1e9713a05779189dcb73a7e2d1d1b66a",
+  "new_comparator_or_standalone_kernel_replay": false,
+  "statement_fidelity_scope": "Compilation and literal theorem applications; paper correspondence remains the separately documented source comparison.",
+  "recursive_axiom_reports": {
+    "MatrixBougerol.Theorem13.matrix_bougerol_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BougerolComparator.matrix_bougerol_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MatrixBougerol.Theorem11.matrix_bougerol_infinite_time_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BougerolComparator.matrix_bougerol_infinite_time_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

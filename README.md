@@ -35,13 +35,15 @@ Install the toolchain in `lean-toolchain` using Elan. Python 3.11 or later is
 needed for the source checks. From this directory:
 
 ```sh
-lake exe cache get
+lake exe cache get $(cat verification/cache-roots.txt)
 lake build
 python3 verification/check.py
 bash scripts/verify.sh
 ```
 
-The first command obtains public dependency caches. Both companion libraries
+The first command obtains caches for the pinned public modules listed in
+`verification/cache-roots.txt`, covering the production and solution import
+closures. Omitting the module list requests the full Mathlib cache. Both companion libraries
 are included as source in `vendor/`; no private repository access is needed.
 Lean is pinned to **4.35.0** and all public dependency revisions are fixed.
 See [DEPENDENCIES.md](DEPENDENCIES.md).
